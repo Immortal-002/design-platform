@@ -1,0 +1,25 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Go build artifacts
+/bin/
+/build/
+*.test
+coverage.out
+
+# Frontend dependencies and builds
+node_modules/
+frontend/dist/
+frontend/.next/
+frontend/.vite/
+
+# Logs
+*.log
+
+# Local runtime data
+.data/
+
+# Operating system
+.DS_Store
