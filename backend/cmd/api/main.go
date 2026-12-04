@@ -12,9 +12,9 @@ func main() {
 
 	api.RegisterRoutes(mux)
 
-	log.Println("Design Platform API starting on :6060")
+	log.Println("Design Platform API starting on :8080")
 
-	if err := http.ListenAndServe(":6060", mux); err != nil {
+	if err := http.ListenAndServe(":8080", mux); err != nil {
 		log.Fatal(err)
 	}
 }
