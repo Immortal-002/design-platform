@@ -3,14 +3,14 @@ package main
 import (
 	"context"
 	"errors"
+	"github.com/Immortal-002/design-platform/backend/internal/api"
 	"log"
+	"log/slog"
 	"net/http"
 	"os"
 	"os/signal"
 	"syscall"
 	"time"
-
-	"github.com/Immortal-002/design-platform/backend/internal/api"
 )
 
 func main() {
@@ -21,10 +21,13 @@ func main() {
 	if addr == "" {
 		addr = ":8080"
 	}
-
+	logger := slog.New(
+		slog.NewJSONHandler(os.Stdout, nil),
+	)
+	slog.SetDefault(logger)
 	srv := &http.Server{
 		Addr:              addr,
-		Handler:           mux,
+		Handler:           api.RequestLoggingMiddleware(logger, mux),
 		ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout:       15 * time.Second,
 		WriteTimeout:      30 * time.Second,
